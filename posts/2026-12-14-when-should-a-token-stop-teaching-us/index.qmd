@@ -1,0 +1,136 @@
+---
+title: "When Should a Token Stop Teaching Us?"
+description: "Explore how signed logarithmic smoothing changes which tokens influence a policy update, and what happens when the smoothing gets too strong."
+date: 2026-12-14
+categories: [interactive, reinforcement learning, optimization]
+---
+
+{{< include /_macros.qmd >}}
+
+A small change to the way we train language models gives a surprisingly different answer. An interactive look at signed logarithmic smoothing and KRAFT.
+
+Imagine a model solving a math problem. At a crucial step, it writes “subtract.” The model gave that token a 10% chance when it generated the solution. The solution scored well. A few training updates later, we revisit the same example. Now “subtract” has a 15% chance.
+
+Should we give it another push?
+
+With a standard clipping threshold of 20%, the policy term in Group Relative Policy Optimization (GRPO) gives this token <strong>zero</strong> push. Change just one detail, though. Suppose the solution scored poorly. Now the same jump in probability triggers a full push in the opposite direction.
+
+That asymmetry makes sense. If a good outcome is already more likely, we might want to leave it alone. If a bad outcome is getting more likely, we want to correct it. The hard question is how much influence a single example deserves in either case.
+
+## Try changing the verdict
+
+We need two numbers. The <em>importance ratio</em> ρ divides the token’s current probability by its probability when sampled. Here it’s 15% ÷ 10% = 1.5. The <em>advantage</em> A says how well the response did compared with other answers to the same prompt. For this example, take A to be +1 or −1.
+
+Switch to “Below average” and watch the orange line at 1.5. Then move the ratio down to 0.5. A positive value pushes the token’s log probability up, and a negative one pushes it down.
+
+```{=html}
+<div id="kraft1"><template><figure>
+<small>01 &nbsp; / &nbsp; Interactive model</small>
+<figcaption>How much push does one token get?</figcaption>
+<div id="sign"><button aria-pressed="true">Above average (+1)</button> <button aria-pressed="false">Below average (−1)</button></div>
+<div class="row legend" aria-live="polite"><span id="gr"></span><span id="kr"></span><span id="raw"></span></div>
+<svg id="plot" height="278" role="img" aria-label="Gradient coefficient versus importance ratio for GRPO, KRAFT and the unsmoothed objective"></svg>
+<div class="row"><label>Ratio ρ <output id="rv"></output><input id="ratio" type="range" min=".05" max="3" step=".01" value="1.5"></label><label>Smoothing β <output id="bv"></output><input id="beta" type="range" min="-1" max="1" step=".01" value="0"></label></div>
+<div class="note" id="explain"></div>
+</figure></template></div>
+```
+
+The dotted line shows what happens if we simply maximize ρA. A token that has become three times as likely gets three times the weight. GRPO keeps that rule until the ratio crosses 1.2 for a positive advantage or falls below 0.8 for a negative one. Then its contribution drops to zero. Other tokens and the separate penalty for drifting from a reference model can still move the policy.
+
+## Where the logarithm goes
+
+In <cite>Beyond Clipping</cite>, Jihun Yun and colleagues propose feeding the <strong>whole product</strong> z = ρA into a logarithm. They take the magnitude, compress it, and restore the sign. Their formula for signed logarithmic smoothing is
+
+$$\psi_\beta(z)=\operatorname{sign}(z)\,\frac{\ln(1+\beta |z|)}{\beta}$$
+
+KRAFT uses this expression in place of GRPO’s clipped token objective. It keeps the group comparison that produced A. To see what the change buys us, look at the slope with respect to the token’s log probability. That’s what the chart plots.
+
+$$\text{Token weight}=\frac{\rho A}{1+\beta|\rho A|}$$
+
+For our successful “subtract” example at β = 1, the weight is 1.5 / 2.5 = <b>0.6</b>. If the solution did poorly, it’s −0.6. Even a hundredfold increase in probability would give the bad example a weight of only −100/101, instead of −100 under GRPO’s active branch.
+
+Here’s why the placement of the logarithm matters. Hold ρ at 1 and compare two responses with advantages of 1 and 4. Smoothing the ratio alone would leave the second response four times as influential. With KRAFT at β = 1, their weights are 0.5 and 0.8. The second now counts only 1.6 times as much. This difference shows up <em>before the policy has changed at all</em>.
+
+<details><summary>Why the weight has a ceiling</summary><p>Hold the sampled advantage fixed and write ℓ for the current log probability. Since ρ = exp(ℓ − ℓ<sub>old</sub>), the derivative of ρA with respect to ℓ is ρA. Multiply by the slope of ψ, which is 1/(1 + β|z|), to get the plotted weight.</p><p>Its magnitude stays below 1/β for β &gt; 0. This bounds the scalar multiplying the gradient of log probability. The size of the full parameter update also depends on that gradient and the optimizer. At GRPO’s exact clipping boundary the derivative is ambiguous. The display uses the active branch there.</p></details>
+
+## Does the difference show up in training?
+
+The cleanest test of where to put the logarithm comes from the paper’s contextual bandit experiment. A learner sees a context, chooses an action and gets a reward. After five passes over each rollout batch, average test reward was <strong>0.7169</strong> for PPO clipping, <strong>0.7288</strong> for smoothing the ratio alone and <strong>0.7447</strong> for KRAFT. The authors tuned each method and averaged over 200 seeds. KRAFT also led at two, three and four passes.
+
+Language models complicate the comparison. KRAFT shrinks weights even at ρ = 1, so the learning rate matters. In the main math experiments the authors used a higher rate for KRAFT. I’d start with their separate experiment on LLaMA-3.2-3B-Instruct, where they held the learning rate fixed. Try the strongest smoothing setting.
+
+```{=html}
+<div id="kraft2"><template><figure>
+<small>02 &nbsp; / &nbsp; Reported results · Table 2</small>
+<figcaption>What does stronger smoothing cost?</figcaption>
+<div id="settings"><button aria-pressed="false">β = 0.1</button> <button aria-pressed="true">β = 1</button> <button aria-pressed="false">β = 10</button></div>
+
+Mean math accuracy · 0–30%
+<div class="bars"><span>GRPO</span><div><i class="base" style="width:77%"></i></div><strong>23.1%</strong><span>KRAFT</span><div><i id="bar"></i></div><strong id="acc"></strong></div>
+<table><thead><tr><th>Measure</th><th>GRPO</th><th>KRAFT</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="result" aria-live="polite" class="note"></div>
+</figure></template></div>
+```
+
+Each accuracy is the average fraction of correct answers over 16 samples per problem. The paper gives the three benchmarks equal weight. Reference KL measures how far the policy has moved from a reference model. Higher entropy means the model spreads probability more widely across tokens.
+
+At β = 10, the model stays closest to the reference and has the highest entropy. It also does worse on every math benchmark. If we judged the run by those two training diagnostics alone, we might pick the weakest model. And the 0.1 percentage point separating β = 0.1 and 1 hardly settles which is better.
+
+<details><summary>What does the theory actually guarantee?</summary><p>The paper bounds how closely a surrogate tracks expected importance-weighted feedback in an off-policy contextual bandit. For fixed policies, independent samples, adequate support and rewards R between 0 and 1, the tuned error bounds scale with different second moments. Signed smoothing uses E[ρ²R²] under the square root, while the paper’s soft clipping comparison uses E[ρ²R].</p><p>Since R² ≤ R, the first quantity can be smaller. For binary rewards they coincide. A tighter bound in this setting cannot establish better language-model accuracy. Each GRPO advantage depends on the whole group of responses, so the bandit argument does not apply directly token by token.</p></details>
+
+## Back to “subtract”
+
+We never found out whether “subtract” was the clever step. We only knew how the whole answer scored. That’s a good reason to be careful about how much credit any one token gets.
+
+What I find useful about KRAFT is that it makes that caution explicit. At β = 1, even an extreme example gets less than one unit of weight, and our original token still gets 0.6. If I were testing it on a new task, I’d tune β and the learning rate together, then choose the run by how well it answers held-out questions. The most cautious model in this experiment got fewer of them right.
+
+## Reading notes
+
+
+See @yun2026beyond, Sections 3–5, Tables 1–2 and Proposition A.4. The first figure computes the policy term before averaging and KL regularization. The second shows discrete measurements at a learning rate of 10⁻⁶ and mini-batch size of 256. The token example is illustrative.
+
+```{=html}
+<script>
+(()=>{
+const roots=['kraft1','kraft2'].map(id=>{
+ const el=document.getElementById(id), root=el.attachShadow({mode:'open'});
+ const style=document.createElement('style');style.textContent=`:host{display:block;color:#192e30;color-scheme:light;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}small{font: bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.11em;color:#096c65}figure{margin:24px 0;background:white;border:1px solid #d5ded9;border-radius:16px;padding:24px;box-shadow:0 6px 24px #18333306}figcaption{font-size:21px;font-weight:600;letter-spacing:-.03em;margin:4px 0 16px}button{font:inherit;font-size:14px;cursor:pointer;background:#f4f5f0;color:inherit;border:1px solid #d9e1db;border-radius:7px;padding:10px 12px}button[aria-pressed=true]{background:#183a39;color:white}button:hover{border-color:#07786b}.legend{margin-top:18px;font-size:14px;font-variant-numeric:tabular-nums}.legend span:before{content:'';display:inline-block;width:20px;border-top:3px solid #00766b;vertical-align:middle;margin-right:6px}.legend span:first-child:before{border-color:#c24c23;border-top-style:dashed}.legend span:last-child:before{border-color:#899498;border-top-style:dotted}svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}label{flex:1;min-width:130px;font-size:14px}output{float:right;font-weight:bold;font-variant-numeric:tabular-nums}input{display:block;width:100%;margin:6px 0;accent-color:#00766b;height:26px}.note,aside{background:#edf4ef;padding:15px;border-radius:8px;margin-top:14px;font-size:15px}.math{font:italic clamp(17px,3vw,24px) Georgia;text-align:center;margin:26px 0}details,footer{border-top:1px solid #bfcfc9;padding:18px 0;color:#455e5c}summary{cursor:pointer;font-weight:bold}footer{margin-top:46px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:17px 0}td,th{text-align:right;padding:9px 3px;border-bottom:1px solid #e4e9e6}td:first-child,th:first-child{text-align:left}td:last-child{color:#006c62;font-weight:600}meter{display:block;width:100%}.bars{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:14px}.bars div{background:#eef1ee}.bars i{display:block;background:#00766b;height:13px}.bars i.base{background:#c24c23}.bars strong{font-variant-numeric:tabular-nums} @media(max-width:820px){figure{margin:24px 0;padding:15px}body{font-size:18px}.legend{gap:7px;font-size:13px}button{padding:10px 8px}table{font-size:13px}} 
+`;
+ root.append(style,el.querySelector('template').content.cloneNode(true));return root
+});
+const $=id=>roots[0].getElementById(id)||roots[1].getElementById(id),plot=$('plot');
+let a=1;
+function choices(id,fn){const list=[...$(id).children];list.forEach((el,i)=>el.onclick=()=>{list.forEach(b=>b.setAttribute('aria-pressed',b===el));fn(i)})}
+function draw(){
+const r=+$('ratio').value,b=+(10**$('beta').value).toFixed(2),t=a>0?1.2:.8,off=a*(r-t)>0,k=x=>a*x/(1+b*x),fmt=x=>x.toFixed(2).replace('-','−');
+$('rv').textContent=r.toFixed(2);$('bv').textContent=b.toFixed(2);$('beta').setAttribute('aria-valuetext',b);
+$('gr').textContent='GRPO '+fmt(off?0:a*r);$('kr').textContent='KRAFT '+fmt(k(r));$('raw').textContent='Raw '+fmt(a*r);
+$('explain').textContent='At '+(10*r).toFixed(1)+'% token probability, GRPO '+(off?'clips this contribution to zero.':'keeps the full weight.')+' KRAFT retains '+(100/(1+b*r)).toFixed(1)+'% of the raw weight.';
+const w=plot.clientWidth,x=v=>36+(w-54)*v/3,y=v=>a>0?229-63*v:40-63*v,c='#00766b',o='#c24c23',g='#899498';
+let s='<g font-size="12" fill="#47605d"><text x="4" y="15">Token weight</text>';
+const line=(u,v,p,q,col,d='')=>'<line x1="'+u+'" y1="'+v+'" x2="'+p+'" y2="'+q+'" stroke="'+col+'" '+d+'/>';
+let l=x(a>0?t:0),h=x(a>0?3:t);
+s+='<rect x="'+l+'" y="30" width="'+(h-l)+'" height="208" fill="#fff2e9"/>';
+for(let i=0;i<=3;i++){s+=line(36,y(i*a),x(3),y(i*a),'#d6dfdd')+'<text x="26" text-anchor="end" y="'+(y(i*a)+4)+'">'+i*a+'</text><text text-anchor="middle" x="'+x(i)+'" y="253">'+i+'</text>'}
+s+=line(x(t),30,x(t),238,o,'stroke-opacity=".5"')+'<text text-anchor="middle" fill="'+o+'" x="'+x(t)+'" y="23">'+t+'</text><text x="'+w/2+'" text-anchor="middle" y="275">Importance ratio ρ</text>';
+s+=line(x(0),y(0),x(3),y(3*a),g,'stroke-width="3" stroke-dasharray="2 4"');
+for(let [u,v,z] of [[0,t,a<0],[t,3,a>0]])s+=line(x(u),y(z?0:a*u),x(v),y(z?0:a*v),o,'stroke-width="3" stroke-dasharray="8 5"');
+s+='<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+Array.from({length:301},(_,i)=>x(i/100)+','+y(k(i/100))).join(' ')+'"/>'+line(x(r),30,x(r),238,'#253b39','stroke-opacity=".6"');
+for(let [v,col,size] of [[a*r,g,6],[off?0:a*r,o,5],[k(r),c,4]])s+='<circle cx="'+x(r)+'" cy="'+y(v)+'" r="'+size+'" fill="'+col+'" stroke="white"/>';
+plot.innerHTML=s+'</g>';
+}
+choices('sign',i=>{a=i?-1:1;draw()});
+$('ratio').oninput=$('beta').oninput=draw;
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);move(e)};
+function move(e){$('ratio').value=3*(e.clientX-plot.getBoundingClientRect().left-36)/(plot.clientWidth-54);draw()}
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))move(e)};
+new ResizeObserver(draw).observe(plot);draw();
+function report(i){
+const [mean,...data]=[[23.9,42.7,16,13.1,.0157,1.539],[23.8,42.4,15.9,13.1,.0138,1.584],[19.4,36.8,13.1,9.1,.0038,2.720]][i];
+$('bar').style.width=mean/30*100+'%';$('acc').textContent=mean+'%';
+$('rows').innerHTML=['MATH-500','Minerva Math','OlympiadBench','Reference KL','Policy entropy'].map((name,j)=>'<tr><td>'+name+'</td><td>'+['42.3%','14.4%','12.5%','0.0187','1.297'][j]+'</td><td>'+data[j].toFixed([1,1,1,4,3][j])+(j<3?'%':'')+'</td></tr>').join('');
+$('result').textContent='KRAFT scores '+Math.abs(mean-23.1).toFixed(1)+' percentage points '+(mean>23.1?'above':'below')+' GRPO on average.'}
+choices('settings',report);report(1)
+})();
+</script>
+```
