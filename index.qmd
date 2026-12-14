@@ -1,5 +1,5 @@
 ---
-title: "Kwang Sung Jun"
+title: "regret minimalism"
 subtitle: "Notes on theory, experiments, and interactive plots."
 listing:
   contents: posts

@@ -1,5 +1,5 @@
 # Defaults for every post under posts/.
-author: "Kwang Sung Jun"
+author: "Kwang-Sung Jun"
 freeze: true                     # code only re-runs when you `quarto render` the post yourself
 bibliography: ../references.bib
 title-block-banner: false

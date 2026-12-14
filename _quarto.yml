@@ -7,7 +7,7 @@ execute:
   freeze: auto   # Code results are stored in _freeze/; CI never re-runs code.
 
 website:
-  title: "Kwang Sung Jun"
+  title: "regret minimalism"
   site-url: https://kwangsungjun.github.io/blog/
   description: "Notes on theory, experiments, and interactive plots."
   favicon: favicon.svg
@@ -22,7 +22,7 @@ website:
         href: https://github.com/kwangsungjun/blog
         aria-label: GitHub
   page-footer:
-    center: "© Kwang Sung Jun · Built with [Quarto](https://quarto.org)"
+    center: "© Kwang-Sung Jun · Built with [Quarto](https://quarto.org)"
 
 format:
   html:
