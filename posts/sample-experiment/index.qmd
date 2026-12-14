@@ -1,0 +1,183 @@
+---
+title: "Do Confidence Intervals Cover? Hoeffding vs. Wald"
+description: "An experiment measuring the coverage and width of two confidence intervals for a Bernoulli mean."
+date: 2026-12-13
+categories: [experiment, concentration, sample]
+---
+
+<!--
+TEMPLATE: experiment-centric post.  New post from this file:
+  python scripts/new_post.py experiment "My Title"
+
+Structure:  Question -> Setup (table) -> Method (code) -> Results (figures, table) -> Takeaways -> Reproducibility
+Cheat sheet:
+  Figure from code   #| label: fig-name   +  #| fig-cap: "..."      refer: @fig-name
+  Table from code    #| label: tbl-name   +  #| tbl-cap: "..."      refer: @tbl-name
+  Hide a cell        #| include: false      (runs, shows nothing)
+  Show code open     #| code-fold: false    (default is folded)
+Code results are frozen: after editing code, run `quarto render <this file>` and commit _freeze/.
+-->
+
+{{< include /_macros.qmd >}}
+
+## Question
+
+The [math post](../sample-math/index.qmd) derived Hoeffding's interval for data in $[0,1]$,
+$$
+\hmu_n \pm \sqrt{\frac{\log(2/\delta)}{2n}},
+$$ {#eq-hoeffding}
+which holds for every sample size $n$. The common alternative is the Wald (CLT) interval
+$$
+\hmu_n \pm z_{1-\delta/2} \sqrt{\frac{\hmu_n (1 - \hmu_n)}{n}},
+$$ {#eq-wald}
+which is narrower but only asymptotically valid. **How often does each interval contain the true mean, and how much wider is Hoeffding's?**
+
+## Setup
+
+```{python}
+#| include: false
+# Plot style shared by every figure in this post.
+import matplotlib.pyplot as plt
+
+plt.rcParams.update({
+    "figure.dpi": 110,
+    "savefig.dpi": 200,
+    "font.size": 11,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.grid": True,
+    "grid.alpha": 0.3,
+    "legend.frameon": False,
+})
+COLORS = {"Hoeffding": "#2780e3", "Wald": "#e8590c"}
+
+from IPython.display import Markdown
+
+def md_table(df, digits=3):
+    """Render a DataFrame as a Markdown table (clean styling, works with tbl- labels)."""
+    def fmt(v):
+        return f"{v:.{digits}f}" if isinstance(v, float) else str(v)
+    head = "| " + " | ".join(map(str, df.columns)) + " |"
+    rule = "|" + "|".join(":--" if i == 0 else "--:" for i in range(len(df.columns))) + "|"
+    rows = ["| " + " | ".join(fmt(v) for v in r) + " |" for r in df.itertuples(index=False)]
+    return Markdown("\n".join([head, rule, *rows]))
+```
+
+```{python}
+#| label: tbl-config
+#| tbl-cap: "Experiment configuration."
+import numpy as np
+import pandas as pd
+from statistics import NormalDist
+
+CONFIG = {
+    "delta": 0.05,                                   # 1 - target coverage
+    "p_values": [0.5, 0.1, 0.02],                    # true Bernoulli means
+    "n_values": [10, 20, 50, 100, 200, 500, 1000],   # sample sizes
+    "trials": 20_000,                                # repetitions per (p, n)
+    "seed": 0,
+}
+
+md_table(pd.DataFrame({"parameter": [f"`{k}`" for k in CONFIG],
+                       "value": [str(v) for v in CONFIG.values()]}))
+```
+
+For each pair $(p, n)$ in @tbl-config we draw `trials` independent datasets of size $n$ from Bernoulli($p$). We build both intervals from each dataset and record whether it contains $p$ (coverage) and its total width.
+
+## Method
+
+```{python}
+#| code-fold: false
+def run(delta, p_values, n_values, trials, seed):
+    rng = np.random.default_rng(seed)
+    z = NormalDist().inv_cdf(1 - delta / 2)
+    rows = []
+    for p in p_values:
+        for n in n_values:
+            mean = rng.binomial(n, p, size=trials) / n
+            radius = {
+                "Hoeffding": np.full(trials, np.sqrt(np.log(2 / delta) / (2 * n))),
+                "Wald": z * np.sqrt(mean * (1 - mean) / n),
+            }
+            for method, r in radius.items():
+                covered = np.abs(mean - p) <= r
+                rows.append({
+                    "p": p, "n": n, "method": method,
+                    "coverage": covered.mean(),
+                    "coverage_se": covered.std(ddof=1) / np.sqrt(trials),
+                    "width": 2 * r.mean(),
+                })
+    return pd.DataFrame(rows)
+
+results = run(**CONFIG)
+```
+
+## Results
+
+### Coverage
+
+```{python}
+#| label: fig-coverage
+#| fig-cap: "Empirical coverage versus sample size (log scale). The dashed line is the target $1-\\delta = 0.95$. Error bars show ±2 standard errors and are mostly smaller than the markers."
+target = 1 - CONFIG["delta"]
+fig, axes = plt.subplots(1, len(CONFIG["p_values"]), figsize=(10, 3.4), sharey=True)
+for ax, p in zip(axes, CONFIG["p_values"]):
+    for method, color in COLORS.items():
+        d = results[(results.p == p) & (results.method == method)]
+        ax.errorbar(d.n, d.coverage, yerr=2 * d.coverage_se, color=color,
+                    marker="o", ms=4, capsize=2, label=method)
+    ax.axhline(target, color="gray", ls="--", lw=1)
+    ax.set(xscale="log", title=f"$p = {p}$", xlabel="sample size $n$")
+axes[0].set_ylabel("coverage")
+axes[0].set_ylim(0, 1.02)
+axes[-1].legend(loc="lower right")
+fig.tight_layout()
+plt.show()
+```
+
+@fig-coverage shows that Hoeffding's interval always meets the 95% target and in fact overshoots it. Wald's interval comes close to 95% at $p = 0.5$ once $n \ge 20$. When $p$ is small, however, it undercovers badly: at $p = 0.02$ and $n = 10$, it contains the true mean less than 20% of the time. With $np$ small, the sample often contains no successes, so $\hmu_n = 0$ and the Wald radius in @eq-wald collapses to zero.
+
+### Width
+
+```{python}
+#| label: fig-width
+#| fig-cap: "Average interval width relative to Wald (Hoeffding width ÷ Wald width)."
+fig, ax = plt.subplots(figsize=(5.5, 3.4))
+for p in CONFIG["p_values"]:
+    d = results[results.p == p].pivot(index="n", columns="method", values="width")
+    ax.plot(d.index, d.Hoeffding / d.Wald, marker="o", ms=4, label=f"$p = {p}$")
+ax.set(xscale="log", xlabel="sample size $n$", ylabel="width ratio")
+ax.legend()
+fig.tight_layout()
+plt.show()
+```
+
+The cost of Hoeffding's validity is width (@fig-width). Even at $p = 0.5$, where Hoeffding's $\tfrac12$ is the exact standard deviation, the interval is $\sqrt{2\log 40} / 1.96 \approx 1.39$ times wider. For small $p$ the true standard deviation is much smaller than $\tfrac12$, so the gap widens.
+
+```{python}
+#| label: tbl-results
+#| tbl-cap: "Coverage and width at selected sample sizes."
+table = (results[results.n.isin([20, 100, 1000])]
+         .pivot_table(index=["p", "n"], columns="method", values=["coverage", "width"]))
+table.columns = [f"{metric} ({method})" for metric, method in table.columns]
+md_table(table.reset_index().sort_values(["p", "n"], ascending=[False, True]).astype({"p": str}))
+```
+
+## Takeaways
+
+- **Validity:** Hoeffding's interval met the target in every setting (@tbl-results). Wald's fell short in most settings and dropped below 90% whenever $np \le 2$.
+- **Efficiency:** Hoeffding's interval was about 1.39 times wider at $p = 0.5$, and 2.3 to 12 times wider at $p \le 0.1$.
+- **Next step:** an interval whose width adapts to the variance (Bernstein-type or Wilson) should keep the coverage and reduce the width. That is a natural follow-up experiment.
+
+## Reproducibility
+
+```{python}
+#| code-fold: true
+#| code-summary: "Environment"
+import sys, matplotlib
+print(f"python {sys.version.split()[0]}")
+for mod in (np, pd, matplotlib):
+    print(f"{mod.__name__} {mod.__version__}")
+for k, v in CONFIG.items():
+    print(f"{k}: {v}")
+```

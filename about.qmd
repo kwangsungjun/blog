@@ -1,0 +1,14 @@
+---
+title: "About"
+about:
+  template: jolla
+  links:
+    - icon: house
+      text: IML Lab
+      href: https://iml.postech.ac.kr
+    - icon: github
+      text: GitHub
+      href: https://github.com/kwangsungjun
+---
+
+Notes on theory, experiments, and interactive plots from the Intelligent Machine Learning (IML) lab at POSTECH.

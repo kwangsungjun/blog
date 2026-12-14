@@ -1,0 +1,180 @@
+---
+title: "Gradient Descent, Interactively"
+description: "Drag the sliders to see how step size and conditioning shape convergence."
+date: 2026-12-12
+categories: [interactive, optimization, sample]
+---
+
+<!--
+TEMPLATE: interactive post.  New post from this file:
+  python scripts/new_post.py interactive "My Title"
+
+Three kinds of interactivity are used below:
+  1. Observable JS (```{ojs}): runs in the reader's browser. Sliders and plots
+     update instantly and no Python is needed. Inputs.range / Inputs.select
+     make widgets, Plot.plot draws, tex`...` renders math.
+     OJS variables are shared across the whole page, so give each one a unique name.
+  2. Plotly (```{python}): rendered once from Python. Readers can zoom, rotate,
+     hover, and toggle legend entries.
+  3. Python -> OJS bridge: compute data in Python, call ojs_define(name=data),
+     then use it in OJS (wrap DataFrames with transpose(name)).
+-->
+
+{{< include /_macros.qmd >}}
+
+We minimize the two-dimensional quadratic
+$$
+f(x) = \tfrac12 \left( x_1^2 + \kappa\, x_2^2 \right), \qquad \kappa \ge 1,
+$$ {#eq-f}
+with gradient descent $x_{t+1} = x_t - \eta \nabla f(x_t)$. The Hessian has eigenvalues $1$ and $\kappa$, so $\kappa$ is the condition number. Each coordinate contracts independently, and the error shrinks by the factor
+$$
+\rho(\eta) = \max\left\{ \abs{1 - \eta},\ \abs{1 - \eta \kappa} \right\}
+$$ {#eq-rho}
+per step [@nesterov2018lectures]. Below, the step size is set as $\eta = c / \kappa$, so $c = \eta L$ is the step size relative to the smoothness constant $L = \kappa$.
+
+## 1. Explore the trajectory
+
+```{ojs}
+//| echo: false
+viewof c = Inputs.range([0.05, 2.1], {value: 1.0, step: 0.01, label: "step size c = ηL"})
+viewof kappa = Inputs.range([1, 50], {value: 10, step: 1, label: "condition number κ"})
+viewof steps = Inputs.range([1, 60], {value: 25, step: 1, label: "iterations T"})
+```
+
+```{ojs}
+//| echo: false
+eta = c / kappa
+rho = Math.max(Math.abs(1 - eta), Math.abs(1 - eta * kappa))
+traj = {
+  const pts = [{t: 0, x: -4.5, y: 2}];
+  for (let t = 1; t <= steps; t++) {
+    const p = pts[t - 1];
+    pts.push({t, x: (1 - eta) * p.x, y: (1 - eta * kappa) * p.y});
+  }
+  return pts.map(p => ({...p, f: 0.5 * (p.x ** 2 + kappa * p.y ** 2)}));
+}
+tex.block`\eta = ${eta.toFixed(4)}, \qquad \rho(\eta) = ${rho.toFixed(3)} \quad ${rho < 1 ? "\\text{(converges)}" : "\\text{(diverges)}"}`
+```
+
+```{ojs}
+//| echo: false
+//| label: fig-trajectory
+//| fig-cap: "Gradient descent iterates on the level sets of @eq-f. Large $c$ zig-zags along the steep $x_2$ axis; small $c$ crawls along the flat $x_1$ axis."
+Plot.plot({
+  width: 720, height: 360, clip: true,
+  x: {domain: [-5, 5], label: "x₁"},
+  y: {domain: [-2.5, 2.5], label: "x₂"},
+  color: {type: "sqrt", scheme: "blues"},
+  marks: [
+    Plot.contour({
+      fill: (x, y) => 0.5 * (x * x + kappa * y * y),
+      x1: -5, x2: 5, y1: -2.5, y2: 2.5,
+      stroke: "currentColor", strokeOpacity: 0.25, fillOpacity: 0.35, thresholds: 14
+    }),
+    Plot.line(traj, {x: "x", y: "y", stroke: "#e8590c", strokeWidth: 1.5}),
+    Plot.dot(traj, {x: "x", y: "y", fill: "#e8590c", r: 3, tip: true,
+                    title: d => `t = ${d.t}\nf = ${d.f.toExponential(2)}`}),
+    Plot.dot([{x: 0, y: 0}], {x: "x", y: "y", symbol: "star", r: 6, fill: "currentColor"})
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+//| label: fig-loss
+//| fig-cap: "Suboptimality $f(x_t)$ on a log scale. The dashed line is the rate predicted by @eq-rho, $f(x_0)\\,\\rho^{2t}$."
+Plot.plot({
+  width: 720, height: 260,
+  y: {type: "log", label: "f(xₜ)", grid: true},
+  x: {label: "iteration t"},
+  marks: [
+    Plot.line(traj, {x: "t", y: "f", stroke: "#e8590c", strokeWidth: 2}),
+    Plot.line(traj, {x: "t", y: d => traj[0].f * rho ** (2 * d.t), strokeDasharray: "4,3", stroke: "currentColor"})
+  ]
+})
+```
+
+Things to try:
+
+- Set $c = 1$. The steep coordinate $x_2$ reaches $0$ in a single step, but the flat coordinate $x_1$ shrinks only by $1 - 1/\kappa$ per step. Increase $\kappa$ and watch it crawl.
+- Push $c$ past $2$. Then $\abs{1 - \eta\kappa} > 1$, and the steep coordinate oscillates and blows up.
+- Set $c \approx 2\kappa/(1+\kappa)$. This equalizes the two terms in @eq-rho and gives the optimal rate $\rho^\star = \frac{\kappa-1}{\kappa+1}$.
+
+## 2. The landscape in 3D
+
+```{python}
+#| label: fig-surface
+#| fig-cap: "Surface of @eq-f for $\\kappa = 10$ with the iterates for $c = 1.9$. Drag to rotate and scroll to zoom."
+import numpy as np
+import plotly.graph_objects as go
+
+kappa, c, T = 10, 1.9, 25
+eta = c / kappa
+xs = np.linspace(-5, 5, 80)
+ys = np.linspace(-2.5, 2.5, 60)
+X, Y = np.meshgrid(xs, ys)
+F = 0.5 * (X**2 + kappa * Y**2)
+
+it = [np.array([-4.5, 2.0])]
+for _ in range(T):
+    x = it[-1]
+    it.append(np.array([(1 - eta) * x[0], (1 - eta * kappa) * x[1]]))
+it = np.array(it)
+fit = 0.5 * (it[:, 0]**2 + kappa * it[:, 1]**2)
+
+fig = go.Figure([
+    go.Surface(x=xs, y=ys, z=F, colorscale="Blues", opacity=0.85, showscale=False,
+               contours={"z": {"show": True, "usecolormap": True, "project_z": True}}),
+    go.Scatter3d(x=it[:, 0], y=it[:, 1], z=fit + 0.3, mode="lines+markers",
+                 line={"color": "#e8590c", "width": 5}, marker={"size": 3, "color": "#e8590c"},
+                 name="iterates"),
+])
+fig.update_layout(height=480, margin={"l": 0, "r": 0, "t": 10, "b": 0},
+                  scene={"xaxis_title": "x₁", "yaxis_title": "x₂", "zaxis_title": "f",
+                         "camera": {"eye": {"x": 1.4, "y": -1.6, "z": 0.9}}})
+fig.show()
+```
+
+## 3. Python computes, the browser explores
+
+The contraction factor in @eq-rho depends on $(c, \kappa)$. Below, Python evaluates it on a grid and passes the table to the page with `ojs_define`. The browser then draws it, so readers can pick the condition numbers to compare without re-running any Python.
+
+```{python}
+#| code-fold: false
+import pandas as pd
+
+c_grid = np.linspace(0.01, 2.2, 220)
+rates = pd.DataFrame([
+    {"c": c, "kappa": k, "rho": max(abs(1 - c / k), abs(1 - c))}
+    for k in [1, 2, 5, 10, 20, 50, 100] for c in c_grid
+])
+ojs_define(rates=rates)
+```
+
+```{ojs}
+//| echo: false
+viewof shownKappas = Inputs.checkbox([1, 2, 5, 10, 20, 50, 100], {value: [2, 10, 100], label: "κ to show"})
+```
+
+```{ojs}
+//| echo: false
+//| label: fig-rates
+//| fig-cap: "Contraction factor $\\rho$ from @eq-rho versus relative step size $c$. Dots mark the optimal step $c^\\star = 2\\kappa/(1+\\kappa)$."
+{
+  const rateRows = transpose(rates).filter(d => shownKappas.includes(d.kappa));
+  return Plot.plot({
+  width: 720, height: 320,
+  x: {label: "step size c = ηL"},
+  y: {label: "ρ", domain: [0, 1.2], grid: true},
+  color: {legend: true, type: "ordinal", scheme: "viridis", label: "κ"},
+  marks: [
+    Plot.ruleY([1], {stroke: "currentColor", strokeDasharray: "4,3"}),
+    Plot.line(rateRows, {x: "c", y: "rho", stroke: "kappa", strokeWidth: 2, clip: true}),
+    Plot.dot(shownKappas.map(k => ({kappa: k, c: 2 * k / (1 + k), rho: (k - 1) / (k + 1)})),
+             {x: "c", y: "rho", fill: "kappa", r: 5, stroke: "white"})
+    ]
+  });
+}
+```
+
+Above the dashed line ($\rho \ge 1$) gradient descent diverges. As $\kappa$ grows, the best achievable $\rho^\star = \frac{\kappa-1}{\kappa+1}$ approaches $1$, which is why ill-conditioned problems are slow.

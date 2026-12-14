@@ -1,0 +1,47 @@
+project:
+  type: website
+  # Fails the build if Plotly injected its own MathJax (see scripts/kernel_startup.py).
+  post-render: scripts/check_plotly_mathjax.py
+
+execute:
+  freeze: auto   # Code results are stored in _freeze/; CI never re-runs code.
+
+website:
+  title: "Kwang Sung Jun"
+  site-url: https://kwangsungjun.github.io/blog/
+  description: "Notes on theory, experiments, and interactive plots."
+  favicon: favicon.svg
+  open-graph: true
+  navbar:
+    right:
+      - about.qmd
+      - icon: rss
+        href: index.xml
+        aria-label: RSS
+      - icon: github
+        href: https://github.com/kwangsungjun/blog
+        aria-label: GitHub
+  page-footer:
+    center: "© Kwang Sung Jun · Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 3
+    code-fold: true          # code collapsed by default; click to expand
+    code-tools: true
+    code-copy: true
+    reference-location: margin
+    citation-location: margin
+    fig-align: center
+    link-external-newwindow: true
+
+crossref:
+  eq-prefix: Eq.
+  fig-prefix: Figure
+  tbl-prefix: Table
