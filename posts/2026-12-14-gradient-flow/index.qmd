@@ -1,0 +1,91 @@
+---
+title: "Gradient Descent on a Quadratic: Theory meets Experiment"
+description: "수식 참조, 정리(theorem), 인터랙티브 플롯을 한 글에서 쓰는 예제."
+date: 2026-12-14
+categories: [optimization, example]
+---
+
+이 글은 블로그 템플릿 예제입니다. 수식·정리 참조, 코드 실행, 인터랙티브 플롯이 어떻게 들어가는지 보여줍니다.
+
+## Setup
+
+목적함수를 이차형식으로 둡니다.
+
+$$
+f(x) = \tfrac{1}{2} x^\top A x, \qquad A = \operatorname{diag}(\lambda_1, \dots, \lambda_d),\ \ 0 < \mu = \lambda_{\min} \le \lambda_{\max} = L.
+$$ {#eq-quad}
+
+Gradient descent with step size $\eta$:
+
+$$
+x_{t+1} = x_t - \eta \nabla f(x_t) = (I - \eta A)\, x_t .
+$$ {#eq-gd}
+
+## Theory
+
+::: {#thm-rate}
+## Linear convergence
+@eq-quad 에서 $0 < \eta < 2/L$ 이면 @eq-gd 의 iterate는
+$$
+\|x_t\|_2 \le \rho(\eta)^t \|x_0\|_2, \qquad \rho(\eta) = \max_i |1 - \eta \lambda_i| < 1 .
+$$ {#eq-rate}
+
+:::
+
+::: {.proof}
+
+$I - \eta A$ 가 대각행렬이므로 각 좌표가 $|1-\eta\lambda_i|^t$ 배로 줄어듭니다. 최대값이 @eq-rate 의 $\rho(\eta)$ 입니다.
+
+:::
+
+$\rho(\eta)$ 를 최소화하면 $\eta^\star = 2/(\mu + L)$, $\rho^\star = \frac{\kappa - 1}{\kappa + 1}$ ($\kappa = L/\mu$) 를 얻습니다 [@nesterov2018lectures]. 이는 @thm-rate 의 직접적인 따름정리입니다.
+
+## Experiment
+
+@thm-rate 의 예측과 실제 수렴을 비교합니다. @fig-rate 는 step size 별 수렴 곡선이며, 범례를 클릭해 곡선을 켜고 끌 수 있습니다.
+
+```{python}
+#| label: fig-rate
+#| fig-cap: "Gradient descent의 $\\|x_t\\|$ (실선)와 이론 상한 $\\rho(\\eta)^t\\|x_0\\|$ (점선). 로그 스케일."
+import numpy as np
+import plotly.graph_objects as go
+
+lam = np.array([1.0, 10.0])          # mu = 1, L = 10
+x0 = np.array([1.0, 1.0])
+T = 40
+fig = go.Figure()
+for eta in [0.05, 0.1, 2 / (lam.min() + lam.max()), 0.19]:
+    x, norms = x0.copy(), []
+    for _ in range(T):
+        norms.append(np.linalg.norm(x))
+        x = (1 - eta * lam) * x
+    rho = np.max(np.abs(1 - eta * lam))
+    name = f"η={eta:.3f}"
+    fig.add_scatter(y=norms, mode="lines", name=name, legendgroup=name)
+    fig.add_scatter(y=np.linalg.norm(x0) * rho ** np.arange(T), mode="lines",
+                    line=dict(dash="dot"), name=f"bound {name}",
+                    legendgroup=name, showlegend=False)
+fig.update_yaxes(type="log", title="‖x_t‖")
+fig.update_xaxes(title="iteration t")
+fig.update_layout(template="plotly_white", height=420, margin=dict(t=20))
+fig.show()
+```
+
+## Interactive: step size slider
+
+아래는 Python 없이 브라우저에서 바로 계산되는 [Observable JS](https://quarto.org/docs/interactive/ojs/) 예제입니다. 슬라이더로 $\eta$ 를 움직이면 @eq-rate 의 $\rho(\eta)$ 가 바로 바뀝니다.
+
+```{ojs}
+//| echo: false
+viewof eta = Inputs.range([0.01, 0.2], {value: 0.1, step: 0.005, label: "η"})
+rho = Math.max(Math.abs(1 - eta * 1), Math.abs(1 - eta * 10))
+md`ρ(η) = **${rho.toFixed(3)}** ${rho < 1 ? "→ 수렴" : "→ 발산"}`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 300, y: {type: "log", label: "‖x_t‖"}, x: {label: "t"},
+  marks: [Plot.line(d3.range(40).map(t => ({t, v: Math.SQRT2 * rho ** t})), {x: "t", y: "v"})]
+})
+```

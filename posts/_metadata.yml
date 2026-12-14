@@ -1,0 +1,4 @@
+# posts/ 아래 모든 글에 공통 적용
+freeze: true
+title-block-banner: false
+bibliography: ../references.bib

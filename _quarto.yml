@@ -1,0 +1,37 @@
+project:
+  type: website
+  post-render: scripts/strip_plotly_mathjax.py
+
+execute:
+  freeze: auto   # 로컬에서 실행한 결과를 _freeze/에 저장 → CI는 코드를 다시 실행하지 않음
+
+website:
+  title: "Kwang Sung Jun"
+  site-url: https://kwangsungjun.github.io/blog/
+  description: "Notes on theory, experiments, and interactive plots."
+  navbar:
+    right:
+      - about.qmd
+      - icon: rss
+        href: index.xml
+      - icon: github
+        href: https://github.com/kwangsungjun/blog
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    html-math-method: mathjax
+    toc: true
+    number-sections: false
+    code-fold: true          # 코드는 기본 접힘, 클릭하면 펼쳐짐
+    code-tools: true
+    reference-location: margin
+    citation-location: margin
+
+crossref:
+  eq-prefix: Eq.
+  thm-prefix: Theorem
+  fig-prefix: Figure

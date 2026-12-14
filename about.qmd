@@ -1,0 +1,14 @@
+---
+title: "About"
+about:
+  template: jolla
+  links:
+    - icon: house
+      text: IML Lab
+      href: https://iml.postech.ac.kr
+    - icon: github
+      text: GitHub
+      href: https://github.com/kwangsungjun
+---
+
+POSTECH IML 연구실. 이론, 실험, 그리고 인터랙티브 플롯으로 생각을 정리하는 블로그입니다.
