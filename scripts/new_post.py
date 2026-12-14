@@ -42,7 +42,6 @@ def main() -> None:
     title_yaml = title.replace('"', '\\"')
     text = re.sub(r'^title: .*$', f'title: "{title_yaml}"', text, count=1, flags=re.M)
     text = re.sub(r'^date: .*$', f"date: {today}\ndraft: true", text, count=1, flags=re.M)
-    text = re.sub(r'^categories: .*$', "categories: []", text, count=1, flags=re.M)
     text = re.sub(r'^description: .*$', 'description: ""', text, count=1, flags=re.M)
     qmd.write_text(text, encoding="utf-8")
     print(f"Created {qmd.relative_to(ROOT)}")

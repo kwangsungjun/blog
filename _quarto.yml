@@ -18,17 +18,12 @@ website:
       - icon: rss
         href: index.xml
         aria-label: RSS
-      - icon: github
-        href: https://github.com/kwangsungjun/blog
-        aria-label: GitHub
   page-footer:
     center: "© Kwang-Sung Jun · Built with [Quarto](https://quarto.org)"
 
 format:
   html:
-    theme:
-      light: cosmo
-      dark: darkly
+    theme: cosmo
     css: styles.css
     html-math-method: mathjax
     toc: true
