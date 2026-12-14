@@ -2,7 +2,6 @@
 title: "Do Confidence Intervals Cover? Hoeffding vs. Wald"
 description: "An experiment measuring the coverage and width of two confidence intervals for a Bernoulli mean."
 date: 2026-12-13
-categories: [experiment, concentration, sample]
 ---
 
 <!--

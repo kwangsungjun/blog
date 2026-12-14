@@ -2,7 +2,6 @@
 title: "Gradient Descent, Interactively"
 description: "Drag the sliders to see how step size and conditioning shape convergence."
 date: 2026-12-12
-categories: [interactive, optimization, sample]
 ---
 
 <!--

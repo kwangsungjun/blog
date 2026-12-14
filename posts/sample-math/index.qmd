@@ -2,7 +2,6 @@
 title: "Sub-Gaussian Concentration in Four Steps"
 description: "From a moment generating function bound to a confidence interval for the sample mean."
 date: 2026-12-14
-categories: [theory, concentration, sample]
 ---
 
 <!--

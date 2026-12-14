@@ -3,7 +3,6 @@ title: "When Should a Token Stop Teaching Us?"
 description: "Explore how signed logarithmic smoothing changes which tokens influence a policy update, and what happens when the smoothing gets too strong."
 date: 2026-12-14
 draft: true
-categories: [interactive, reinforcement learning, optimization]
 ---
 
 {{< include /_macros.qmd >}}
