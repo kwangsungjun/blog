@@ -2,6 +2,7 @@
 title: "Smooth the Update, Not the Ratio"
 description: "A hands-on tour of signed logarithmic smoothing and KRAFT: where PPO clipping goes flat, why the logarithm should wrap ρA instead of ρ, and what the theory buys us. Every figure is interactive."
 date: 2026-12-14
+draft: true
 categories: [interactive, reinforcement learning, theory]
 ---
 
