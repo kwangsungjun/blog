@@ -1,0 +1,27 @@
+/* Comfortable reading width and line height for long-form math posts. */
+main.content { font-size: 1.04rem; line-height: 1.7; }
+
+/* Theorem-like environments: subtle left rule so they stand out from prose. */
+.theorem, .lemma, .corollary, .proposition, .definition, .example, .conjecture {
+  border-left: 3px solid var(--bs-primary);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 1.25rem 0;
+}
+.proof { margin-bottom: 1.25rem; }
+
+/* Wide equations scroll instead of overflowing on mobile. */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+.listing-title { font-weight: 600; }
+
+/* Figures never overflow the text column. */
+.cell-output-display img { max-width: 100%; height: auto; }
+
+/* A theorem-like block that contains a margin citation/footnote spans the full
+   page grid; draw the rule on its body-column children instead. */
+.theorem.page-full { border-left: none; padding-left: 0; }
+.theorem.page-full > :not(.column-margin) {
+  border-left: 3px solid var(--bs-primary);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin-bottom: 0;
+}
