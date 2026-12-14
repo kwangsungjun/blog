@@ -2,22 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kwangsungjun.github.io/blog/index.html</loc>
-    <lastmod>2026-12-14T05:19:54.895Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kwangsungjun.github.io/blog/posts/sample-math/index.html</loc>
-    <lastmod>2026-12-14T05:20:50.692Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kwangsungjun.github.io/blog/posts/sample-interactive/index.html</loc>
-    <lastmod>2026-12-14T05:24:10.304Z</lastmod>
+    <lastmod>2026-12-14T08:55:26.649Z</lastmod>
   </url>
   <url>
     <loc>https://kwangsungjun.github.io/blog/posts/sample-experiment/index.html</loc>
-    <lastmod>2026-12-14T05:26:42.498Z</lastmod>
+    <lastmod>2026-12-14T08:55:26.650Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kwangsungjun.github.io/blog/posts/sample-interactive/index.html</loc>
+    <lastmod>2026-12-14T08:55:26.650Z</lastmod>
   </url>
   <url>
     <loc>https://kwangsungjun.github.io/blog/about.html</loc>
-    <lastmod>2026-12-14T05:19:54.897Z</lastmod>
+    <lastmod>2026-12-14T08:55:26.649Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kwangsungjun.github.io/blog/posts/sample-math/index.html</loc>
+    <lastmod>2026-12-14T08:55:26.650Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kwangsungjun.github.io/blog/posts/2026-12-14-when-should-a-token-stop-teaching-us/index.html</loc>
+    <lastmod>2026-12-14T08:55:26.650Z</lastmod>
   </url>
 </urlset>
