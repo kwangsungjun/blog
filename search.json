@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Kwang Sung Jun",
+    "title": "regret minimalism",
     "section": "",
-    "text": "Sub-Gaussian Concentration in Four Steps\n\n\n\ntheory\n\nconcentration\n\nsample\n\n\n\n\nFrom a moment generating function bound to a confidence interval for the sample mean.\n\n\n\n\n\n\nDec 14, 2026\n\n\nKwang Sung Jun\n\n\n\n\n\n\n\n\n\n\n\n\nDo Confidence Intervals Cover? Hoeffding vs. Wald\n\n\n\nexperiment\n\nconcentration\n\nsample\n\n\n\n\nAn experiment measuring the coverage and width of two confidence intervals for a Bernoulli mean.\n\n\n\n\n\n\nDec 13, 2026\n\n\nKwang Sung Jun\n\n\n\n\n\n\n\n\n\n\n\n\nGradient Descent, Interactively\n\n\n\ninteractive\n\noptimization\n\nsample\n\n\n\n\nDrag the sliders to see how step size and conditioning shape convergence.\n\n\n\n\n\n\nDec 12, 2026\n\n\nKwang Sung Jun\n\n\n\n\n\nNo matching items"
+    "text": "Sub-Gaussian Concentration in Four Steps\n\n\n\ntheory\n\nconcentration\n\nsample\n\n\n\n\nFrom a moment generating function bound to a confidence interval for the sample mean.\n\n\n\n\n\n\nDec 14, 2026\n\n\nKwang-Sung Jun\n\n\n\n\n\n\n\n\n\n\n\n\nDo Confidence Intervals Cover? Hoeffding vs. Wald\n\n\n\nexperiment\n\nconcentration\n\nsample\n\n\n\n\nAn experiment measuring the coverage and width of two confidence intervals for a Bernoulli mean.\n\n\n\n\n\n\nDec 13, 2026\n\n\nKwang-Sung Jun\n\n\n\n\n\n\n\n\n\n\n\n\nGradient Descent, Interactively\n\n\n\ninteractive\n\noptimization\n\nsample\n\n\n\n\nDrag the sliders to see how step size and conditioning shape convergence.\n\n\n\n\n\n\nDec 12, 2026\n\n\nKwang-Sung Jun\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/sample-experiment/index.html",
