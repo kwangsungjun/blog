@@ -20,7 +20,6 @@
 
 
 
-
 <!--
 TEMPLATE: math-centric post.  New post from this file:
   python scripts/new_post.py math "My Title"
@@ -159,9 +158,6 @@ Lattimore, Tor, and Csaba Szepesvári. 2020. <em>Bandit Algorithms</em>. Cambrid
 
 
  ]]></description>
-  <category>theory</category>
-  <category>concentration</category>
-  <category>sample</category>
   <guid>https://kwangsungjun.github.io/blog/posts/sample-math/</guid>
   <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
 </item>
@@ -170,7 +166,6 @@ Lattimore, Tor, and Csaba Szepesvári. 2020. <em>Bandit Algorithms</em>. Cambrid
   <dc:creator>Kwang-Sung Jun</dc:creator>
   <link>https://kwangsungjun.github.io/blog/posts/sample-experiment/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -1013,9 +1008,6 @@ seed: 0</code></pre>
 </section>
 
  ]]></description>
-  <category>experiment</category>
-  <category>concentration</category>
-  <category>sample</category>
   <guid>https://kwangsungjun.github.io/blog/posts/sample-experiment/</guid>
   <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
 </item>
@@ -1024,7 +1016,6 @@ seed: 0</code></pre>
   <dc:creator>Kwang-Sung Jun</dc:creator>
   <link>https://kwangsungjun.github.io/blog/posts/sample-interactive/</link>
   <description><![CDATA[ 
-
 
 
 
@@ -1058,7 +1049,7 @@ Nesterov, Yurii. 2018. <em>Lectures on Convex Optimization</em>. 2nd ed. Springe
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="39" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 38;"><span id="cb1-39">viewof c <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="38" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 37;"><span id="cb1-38">viewof c <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1095,7 +1086,7 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"step size c = ηL"</span>})</span>
-<span id="cb1-40">viewof kappa <span class="op" style="color: #5E5E5E;
+<span id="cb1-39">viewof kappa <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1132,7 +1123,7 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"condition number κ"</span>})</span>
-<span id="cb1-41">viewof steps <span class="op" style="color: #5E5E5E;
+<span id="cb1-40">viewof steps <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1195,12 +1186,12 @@ font-style: inherit;">"iterations T"</span>})</span></code></pre></div></div>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="46" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 45;"><span id="cb2-46">eta <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="45" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 44;"><span id="cb2-45">eta <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> c <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">/</span> kappa</span>
-<span id="cb2-47">rho <span class="op" style="color: #5E5E5E;
+<span id="cb2-46">rho <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="bu" style="color: null;
 background-color: null;
@@ -1233,10 +1224,10 @@ background-color: null;
 font-style: inherit;">-</span> eta <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> kappa))</span>
-<span id="cb2-48">traj <span class="op" style="color: #5E5E5E;
+<span id="cb2-47">traj <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> {</span>
-<span id="cb2-49">  <span class="kw" style="color: #003B4F;
+<span id="cb2-48">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> pts <span class="op" style="color: #5E5E5E;
@@ -1268,7 +1259,7 @@ background-color: null;
 font-style: inherit;">2</span>}]<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-50">  <span class="cf" style="color: #003B4F;
+<span id="cb2-49">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -1287,7 +1278,7 @@ background-color: null;
 font-style: inherit;">;</span> t<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">++</span>) {</span>
-<span id="cb2-51">    <span class="kw" style="color: #003B4F;
+<span id="cb2-50">    <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> p <span class="op" style="color: #5E5E5E;
@@ -1299,7 +1290,7 @@ background-color: null;
 font-style: inherit;">1</span>]<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-52">    pts<span class="op" style="color: #5E5E5E;
+<span id="cb2-51">    pts<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1340,8 +1331,8 @@ background-color: null;
 font-style: inherit;">y</span>})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-53">  }</span>
-<span id="cb2-54">  <span class="cf" style="color: #003B4F;
+<span id="cb2-52">  }</span>
+<span id="cb2-53">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> pts<span class="op" style="color: #5E5E5E;
@@ -1386,8 +1377,8 @@ background-color: null;
 font-style: inherit;">2</span>)}))<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-55">}</span>
-<span id="cb2-56">tex<span class="op" style="color: #5E5E5E;
+<span id="cb2-54">}</span>
+<span id="cb2-55">tex<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1497,12 +1488,12 @@ font-style: inherit;">`</span></span></code></pre></div></div>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="62" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 61;"><span id="cb3-62">Plot<span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="61" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 60;"><span id="cb3-61">Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">plot</span>({</span>
-<span id="cb3-63">  <span class="dt" style="color: #AD0000;
+<span id="cb3-62">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">width</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1528,7 +1519,7 @@ font-weight: bold;
 font-style: inherit;">true</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-64">  <span class="dt" style="color: #AD0000;
+<span id="cb3-63">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1555,7 +1546,7 @@ background-color: null;
 font-style: inherit;">"x₁"</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-65">  <span class="dt" style="color: #AD0000;
+<span id="cb3-64">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">y</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1582,7 +1573,7 @@ background-color: null;
 font-style: inherit;">"x₂"</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-66">  <span class="dt" style="color: #AD0000;
+<span id="cb3-65">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">color</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1603,17 +1594,17 @@ background-color: null;
 font-style: inherit;">"blues"</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-67">  <span class="dt" style="color: #AD0000;
+<span id="cb3-66">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">marks</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> [</span>
-<span id="cb3-68">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb3-67">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">contour</span>({</span>
-<span id="cb3-69">      <span class="dt" style="color: #AD0000;
+<span id="cb3-68">      <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">fill</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1637,7 +1628,7 @@ background-color: null;
 font-style: inherit;">*</span> y)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-70">      <span class="dt" style="color: #AD0000;
+<span id="cb3-69">      <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">x1</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1674,7 +1665,7 @@ background-color: null;
 font-style: inherit;">2.5</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-71">      <span class="dt" style="color: #AD0000;
+<span id="cb3-70">      <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">stroke</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1705,10 +1696,10 @@ background-color: null;
 font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">14</span></span>
-<span id="cb3-72">    })<span class="op" style="color: #5E5E5E;
+<span id="cb3-71">    })<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-73">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb3-72">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1747,7 +1738,7 @@ background-color: null;
 font-style: inherit;">1.5</span>})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-74">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb3-73">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1795,7 +1786,7 @@ font-weight: bold;
 font-style: inherit;">true</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-75">                    <span class="dt" style="color: #AD0000;
+<span id="cb3-74">                    <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">title</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1833,7 +1824,7 @@ background-color: null;
 font-style: inherit;">`</span>})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb3-76">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb3-75">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1892,8 +1883,8 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"currentColor"</span>})</span>
-<span id="cb3-77">  ]</span>
-<span id="cb3-78">})</span></code></pre></div></div>
+<span id="cb3-76">  ]</span>
+<span id="cb3-77">})</span></code></pre></div></div>
 </details>
 <div id="fig-trajectory" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1911,12 +1902,12 @@ Figure&nbsp;1: Gradient descent iterates on the level sets of Eq.&nbsp;1. Large 
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="85" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 84;"><span id="cb4-85">Plot<span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="84" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 83;"><span id="cb4-84">Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">plot</span>({</span>
-<span id="cb4-86">  <span class="dt" style="color: #AD0000;
+<span id="cb4-85">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">width</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1933,7 +1924,7 @@ background-color: null;
 font-style: inherit;">260</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb4-87">  <span class="dt" style="color: #AD0000;
+<span id="cb4-86">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">y</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1963,7 +1954,7 @@ font-weight: bold;
 font-style: inherit;">true</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb4-88">  <span class="dt" style="color: #AD0000;
+<span id="cb4-87">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1976,12 +1967,12 @@ background-color: null;
 font-style: inherit;">"iteration t"</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb4-89">  <span class="dt" style="color: #AD0000;
+<span id="cb4-88">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">marks</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> [</span>
-<span id="cb4-90">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb4-89">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2020,7 +2011,7 @@ background-color: null;
 font-style: inherit;">2</span>})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb4-91">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb4-90">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2076,8 +2067,8 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"currentColor"</span>})</span>
-<span id="cb4-92">  ]</span>
-<span id="cb4-93">})</span></code></pre></div></div>
+<span id="cb4-91">  ]</span>
+<span id="cb4-92">})</span></code></pre></div></div>
 </details>
 <div id="fig-loss" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2509,7 +2500,7 @@ font-style: inherit;">=</span>rates)</span></code></pre></div></div>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="155" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 154;"><span id="cb7-155">viewof shownKappas <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="154" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 153;"><span id="cb7-154">viewof shownKappas <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -2576,8 +2567,8 @@ font-style: inherit;">"κ to show"</span>})</span></code></pre></div></div>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="162" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 161;"><span id="cb8-162">{</span>
-<span id="cb8-163">  <span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="161" data-source-offset="0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 160;"><span id="cb8-161">{</span>
+<span id="cb8-162">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> rateRows <span class="op" style="color: #5E5E5E;
@@ -2602,7 +2593,7 @@ background-color: null;
 font-style: inherit;">kappa</span>))<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-164">  <span class="cf" style="color: #003B4F;
+<span id="cb8-163">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> Plot<span class="op" style="color: #5E5E5E;
@@ -2610,7 +2601,7 @@ background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">plot</span>({</span>
-<span id="cb8-165">  <span class="dt" style="color: #AD0000;
+<span id="cb8-164">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">width</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -2627,7 +2618,7 @@ background-color: null;
 font-style: inherit;">320</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb8-166">  <span class="dt" style="color: #AD0000;
+<span id="cb8-165">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -2640,7 +2631,7 @@ background-color: null;
 font-style: inherit;">"step size c = ηL"</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb8-167">  <span class="dt" style="color: #AD0000;
+<span id="cb8-166">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">y</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -2674,7 +2665,7 @@ font-weight: bold;
 font-style: inherit;">true</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb8-168">  <span class="dt" style="color: #AD0000;
+<span id="cb8-167">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">color</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -2712,12 +2703,12 @@ background-color: null;
 font-style: inherit;">"κ"</span>}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb8-169">  <span class="dt" style="color: #AD0000;
+<span id="cb8-168">  <span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">marks</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> [</span>
-<span id="cb8-170">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb8-169">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2742,7 +2733,7 @@ background-color: null;
 font-style: inherit;">"4,3"</span>})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb8-171">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb8-170">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2790,7 +2781,7 @@ font-weight: bold;
 font-style: inherit;">true</span>})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb8-172">    Plot<span class="op" style="color: #5E5E5E;
+<span id="cb8-171">    Plot<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2840,7 +2831,7 @@ background-color: null;
 font-style: inherit;">1</span>)}))<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span></span>
-<span id="cb8-173">             {<span class="dt" style="color: #AD0000;
+<span id="cb8-172">             {<span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -2879,11 +2870,11 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"white"</span>})</span>
-<span id="cb8-174">    ]</span>
-<span id="cb8-175">  })<span class="op" style="color: #5E5E5E;
+<span id="cb8-173">    ]</span>
+<span id="cb8-174">  })<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-176">}</span></code></pre></div></div>
+<span id="cb8-175">}</span></code></pre></div></div>
 </details>
 <div id="fig-rates" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2907,9 +2898,6 @@ Figure&nbsp;4: Contraction factor <img src="https://latex.codecogs.com/png.latex
 </section>
 
  ]]></description>
-  <category>interactive</category>
-  <category>optimization</category>
-  <category>sample</category>
   <guid>https://kwangsungjun.github.io/blog/posts/sample-interactive/</guid>
   <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
 </item>
